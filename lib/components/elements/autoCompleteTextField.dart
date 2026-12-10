@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:mylanguageapp/constants/theme.const.dart';
 
@@ -12,7 +12,8 @@ class ComponentAutoCompleteTextField<T> extends StatefulWidget {
   final String Function(T) itemBuilderText;
   final Function(T) onSuggestionSelected;
 
-  ComponentAutoCompleteTextField({
+  const ComponentAutoCompleteTextField({
+    super.key,
     this.hintText,
     this.controller,
     this.onValidator,
@@ -54,13 +55,13 @@ class _ComponentAutoCompleteTextFieldState<T>
                 ),
               ),
             ),
-            ...children.map((e) => Column(children: [Divider(), e])).toList(),
+            ...children.map((e) => Column(children: [Divider(), e])),
           ],
         );
       },
       suggestionsCallback: (pattern) async {
-        if (pattern != null && pattern.isNotEmpty) {
-          return await widget.suggestionItems(pattern) as List<T>;
+        if (pattern.isNotEmpty) {
+          return await widget.suggestionItems(pattern);
         }
         return [];
       },

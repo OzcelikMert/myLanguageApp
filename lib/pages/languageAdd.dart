@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/components/elements/dropdown.dart';
 import 'package:mylanguageapp/components/elements/form.dart';
 import 'package:mylanguageapp/constants/theme.const.dart';
@@ -14,7 +14,7 @@ import 'package:mylanguageapp/services/language.service.dart';
 class PageLanguageAdd extends StatefulWidget {
   final BuildContext context;
 
-  const PageLanguageAdd({Key? key, required this.context}) : super(key: key);
+  const PageLanguageAdd({super.key, required this.context});
 
   @override
   State<StatefulWidget> createState() => _PageLanguageAddState();
@@ -33,7 +33,7 @@ class _PageLanguageAddState extends State<PageLanguageAdd> {
     });
   }
 
-  _pageInit() async {
+  Future<void> _pageInit() async {
     final pageProviderModel = ProviderLib.get<PageProviderModel>(context);
     pageProviderModel.setTitle("Add New Language");
 
@@ -86,6 +86,7 @@ class _PageLanguageAddState extends State<PageLanguageAdd> {
                 }
                 return false;
               }
+              return null;
             }));
   }
 

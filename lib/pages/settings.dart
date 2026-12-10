@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/components/elements/dropdown.dart';
 import 'package:mylanguageapp/components/elements/form.dart';
 import 'package:mylanguageapp/components/elements/iconButton.dart';
@@ -20,7 +20,7 @@ import 'package:permission_handler/permission_handler.dart';
 class PageSettings extends StatefulWidget {
   final BuildContext context;
 
-  const PageSettings({Key? key, required this.context}) : super(key: key);
+  const PageSettings({super.key, required this.context});
 
   @override
   State<StatefulWidget> createState() => _PageSettingsState();
@@ -38,7 +38,7 @@ class _PageSettingsState extends State<PageSettings> {
     });
   }
 
-  _pageInit() async {
+  Future<void> _pageInit() async {
     final pageProviderModel = ProviderLib.get<PageProviderModel>(context);
     pageProviderModel.setTitle("Settings");
 
@@ -114,6 +114,7 @@ class _PageSettingsState extends State<PageSettings> {
                 }
                 return false;
               }
+              return null;
             }));
   }
 

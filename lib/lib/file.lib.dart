@@ -6,14 +6,14 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class FileLib {
-  static Directory? _applicationDocumentDirectory = null;
+  static Directory? _applicationDocumentDirectory;
   static Future<Directory> get applicationDocumentDirectory  async {
     if(_applicationDocumentDirectory != null) return _applicationDocumentDirectory!;
     _applicationDocumentDirectory = await getApplicationDocumentsDirectory();
     return _applicationDocumentDirectory!;
   }
 
-  static Directory? _downloadDirectory = null;
+  static Directory? _downloadDirectory;
   static Future<Directory> get downloadDirectory  async {
     if(_downloadDirectory != null) return _downloadDirectory!;
     bool dirDownloadExists = true;
@@ -34,11 +34,9 @@ class FileLib {
 
   static Future<File?> exportJsonFile({required String fileName, required String jsonString}) async {
     Directory? downloadsDirectory = await downloadDirectory;
-    if(downloadsDirectory != null){
-      final String downloadsPath = downloadsDirectory.path;
-      final String localPath = '$downloadsPath/$fileName.json';
-      return await File(localPath).writeAsString(jsonString);
-    }
+    final String downloadsPath = downloadsDirectory.path;
+    final String localPath = '$downloadsPath/$fileName.json';
+    return await File(localPath).writeAsString(jsonString);
   }
 
   static Future<PermissionStatus> checkPermission() async {
@@ -71,5 +69,6 @@ class FileLib {
         print(e);
       }
     }
+    return null;
   }
 }

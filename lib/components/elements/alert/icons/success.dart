@@ -1,11 +1,11 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vector_math/vector_math_64.dart' as math;
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 
 class SuccessView extends StatefulWidget {
-  const SuccessView({Key? key}) : super(key: key);
+  const SuccessView({super.key});
 
   @override
   State<StatefulWidget> createState() => SuccessViewState();
@@ -46,7 +46,7 @@ class SuccessViewState extends State<SuccessView>
 
   @override
   void dispose() {
-    animationController?.dispose();
+    animationController.dispose();
     super.dispose();
   }
 
@@ -65,9 +65,9 @@ class SuccessViewState extends State<SuccessView>
 }
 
 class _CustomPainter extends CustomPainter {
-  Paint _paint = Paint();
+  final Paint _paint = Paint();
 
-  double _r = 32.0;
+  final double _r = 32.0;
   double factor = 0.96;
 
   double strokeStart;

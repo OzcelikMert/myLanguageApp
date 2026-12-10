@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/components/elements/form.dart';
 import 'package:mylanguageapp/components/elements/iconButton.dart';
 import 'package:mylanguageapp/components/elements/progress.dart';
@@ -28,18 +28,21 @@ import 'package:provider/provider.dart';
 import '../components/elements/button.dart';
 
 class PageStudy extends StatefulWidget {
-  late int studyType = 0;
-  late int wordType = 0;
+  final int studyType;
+  final int wordType;
   final BuildContext context;
 
-  PageStudy({Key? key, required this.context}) : super(key: key) {
-    var args =
-        ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>?;
-    if (args != null && args[DBTableWords.columnStudyType] != null) {
-      studyType =
-          int.tryParse(args[DBTableWords.columnStudyType].toString()) ?? 0;
-      wordType = int.tryParse(args[DBTableWords.columnType].toString()) ?? 0;
+  PageStudy({super.key, required this.context})
+      : studyType = _routeInt(context, DBTableWords.columnStudyType),
+        wordType = _routeInt(context, DBTableWords.columnType);
+
+  static int _routeInt(BuildContext context, String key) {
+    final arguments = ModalRoute.of(context)?.settings.arguments;
+    if (arguments is! Map) {
+      return 0;
     }
+
+    return int.tryParse(arguments[key]?.toString() ?? '') ?? 0;
   }
 
   @override
@@ -52,7 +55,7 @@ class _PageStudyState extends State<PageStudy> {
   late List<WordGetResultModel> _stateWords = [];
   late List<WordGetResultModel> _stateStudiedWords = [];
   late List<WordGetResultModel> _stateStudiedWordsForToday = [];
-  late WordGetResultModel? _stateCurrentWord = null;
+  WordGetResultModel? _stateCurrentWord;
   late String _stateTextDisplayed = "";
   late String _stateTextAnswer = "";
   late bool _stateIsDisplayedTarget = false;
@@ -67,7 +70,7 @@ class _PageStudyState extends State<PageStudy> {
     });
   }
 
-  _pageInit() async {
+  Future<void> _pageInit() async {
     if (widget.studyType == 0 || widget.wordType == 0) {
       await RouteLib.change(
           context: context, target: PageConst.routeNames.studyPlan);
@@ -110,7 +113,7 @@ class _PageStudyState extends State<PageStudy> {
     pageProviderModel.setIsLoading(false);
   }
 
-  setTextDisplayedAndAnswer({bool setTTS = true}) {
+  void setTextDisplayedAndAnswer({bool setTTS = true}) {
     final languageProviderModel =
         ProviderLib.get<LanguageProviderModel>(context);
 
@@ -189,7 +192,7 @@ class _PageStudyState extends State<PageStudy> {
     return _stateWords.length >= max ? max : _stateWords.length + _stateStudiedWordsForToday.length;
   }
 
-  void onClickCheck({correctStatus = null}) async {
+  void onClickCheck({correctStatus}) async {
     await DialogLib.show(
         context,
         ComponentDialogOptions(
@@ -280,7 +283,7 @@ class _PageStudyState extends State<PageStudy> {
   }
 
   void onClickBack() async {
-    if (_stateWords.length > 0) {
+    if (_stateWords.isNotEmpty) {
       DialogLib.show(
           context,
           ComponentDialogOptions(
@@ -295,6 +298,7 @@ class _PageStudyState extends State<PageStudy> {
                       target: PageConst.routeNames.studyPlan,
                       arguments: {DBTableWords.columnType: widget.wordType});
                 }
+                return null;
               }));
     } else {
       await RouteLib.change(
@@ -346,7 +350,8 @@ class _PageStudyState extends State<PageStudy> {
   }
 
   void onClickEdit() async {
-    WordGetResultModel? updateData = await RouteLib.change(
+    WordGetResultModel? updateData =
+        await RouteLib.change<WordGetResultModel>(
         context: context,
         target: PageConst.routeNames.wordEdit,
         arguments: {DBTableWords.columnId: _stateCurrentWord!.wordId},
@@ -397,6 +402,7 @@ class _PageStudyState extends State<PageStudy> {
               onClickCheck(correctStatus: correctStatus);
               return false;
             }
+            return null;
           },
         ));
   }
@@ -429,10 +435,22 @@ class _PageStudyState extends State<PageStudy> {
     final languageProviderModel =
         ProviderLib.get<LanguageProviderModel>(context);
 
-    var updateWord = await WordService.update(WordUpdateParamModel(
+    final updateWord = await WordService.update(WordUpdateParamModel(
         whereWordLanguageId: languageProviderModel.selectedLanguage.languageId,
         whereWordId: _stateCurrentWord!.wordId,
         wordStudyType: value));
+
+    if (updateWord <= 0) {
+      await DialogLib.show(
+        context,
+        ComponentDialogOptions(
+          title: "Update failed",
+          content: "The word study type could not be updated.",
+          icon: ComponentDialogIcon.error,
+        ),
+      );
+      return;
+    }
 
     setState(() {
       _stateCurrentWord = WordGetResultModel(
@@ -536,7 +554,7 @@ class _PageStudyState extends State<PageStudy> {
   }
 
   Widget _componentInfo() {
-    Widget _componentVoice() {
+    Widget componentVoice() {
       return _stateIsDisplayedTarget || _stateIsStudied
           ? ComponentIconButton(
               onPressed: onClickTTS,
@@ -546,7 +564,7 @@ class _PageStudyState extends State<PageStudy> {
           : Container();
     }
 
-    Widget _componentComment() {
+    Widget componentComment() {
       return ComponentIconButton(
         onPressed: onClickComment,
         icon: Icons.lightbulb,
@@ -554,7 +572,7 @@ class _PageStudyState extends State<PageStudy> {
       );
     }
 
-    Widget _componentEdit() {
+    Widget componentEdit() {
       return ComponentIconButton(
         onPressed: onClickEdit,
         icon: Icons.edit,
@@ -562,24 +580,24 @@ class _PageStudyState extends State<PageStudy> {
       );
     }
 
-    Widget _componentPadding() {
+    Widget componentPadding() {
       return Padding(
           padding: EdgeInsets.symmetric(horizontal: ThemeConst.paddings.sm));
     }
 
     List<Widget> children = [
       ...(_stateIsDisplayedTarget || _stateIsStudied
-          ? [_componentVoice(), _componentPadding()]
+          ? [componentVoice(), componentPadding()]
           : []),
       ...(_stateCurrentWord!.wordComment.toString().isNotEmpty
-          ? [_componentComment(), _componentPadding()]
+          ? [componentComment(), componentPadding()]
           : []),
-      ...(_stateIsStudied ? [_componentEdit(), _componentPadding()] : []),
+      ...(_stateIsStudied ? [componentEdit(), componentPadding()] : []),
     ];
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
-      children: children.length > 0
+      children: children.isNotEmpty
           ? children.sublist(0, children.length - 1)
           : children,
     );
@@ -632,20 +650,15 @@ class _PageStudyState extends State<PageStudy> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       mainAxisSize: MainAxisSize.max,
       children: [
-        Container(
-          child: ComponentIconButton(
-            onPressed: onClickBack,
-            icon: Icons.arrow_back,
-          ),
+        ComponentIconButton(
+          onPressed: onClickBack,
+          icon: Icons.arrow_back,
         ),
-        Container(
-            child: Text(
-                "${StudyTypeConst.getTypeName(widget.studyType)} (${WordTypeConst.getTypeName(widget.wordType)})",
-                style: TextStyle(fontSize: ThemeConst.fontSizes.md))),
-        Container(
-          child: ComponentIconButton(
-              onPressed: onClickSettings, icon: Icons.settings),
-        )
+        Text(
+            "${StudyTypeConst.getTypeName(widget.studyType)} (${WordTypeConst.getTypeName(widget.wordType)})",
+            style: TextStyle(fontSize: ThemeConst.fontSizes.md)),
+        ComponentIconButton(
+            onPressed: onClickSettings, icon: Icons.settings)
       ],
     );
   }

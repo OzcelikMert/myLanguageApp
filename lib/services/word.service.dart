@@ -13,10 +13,8 @@ class WordService {
       whereArgs.add(params.wordId);
     }
 
-    if (params.wordLanguageId != null) {
-      whereString += "${DBTableWords.columnLanguageId} = ? AND ";
-      whereArgs.add(params.wordLanguageId);
-    }
+    whereString += "${DBTableWords.columnLanguageId} = ? AND ";
+    whereArgs.add(params.wordLanguageId);
 
     if (params.wordStudyType != null) {
       whereString += "${DBTableWords.columnStudyType} = ? AND ";
@@ -62,10 +60,8 @@ class WordService {
     String whereString = "";
     List<dynamic> whereArgs = [];
 
-    if (params.wordLanguageId != null) {
-      whereString += "${DBTableWords.columnLanguageId} = ? AND ";
-      whereArgs.add(params.wordLanguageId);
-    }
+    whereString += "${DBTableWords.columnLanguageId} = ? AND ";
+    whereArgs.add(params.wordLanguageId);
 
     if (params.wordIsStudy != null) {
       whereString += "${DBTableWords.columnIsStudy} = ? AND ";
@@ -104,10 +100,8 @@ class WordService {
     String whereString = "";
     List<dynamic> whereArgs = [];
 
-    if (params.wordLanguageId != null) {
-      whereString += "${DBTableWords.columnLanguageId} = ? AND ";
-      whereArgs.add(params.wordLanguageId);
-    }
+    whereString += "${DBTableWords.columnLanguageId} = ? AND ";
+    whereArgs.add(params.wordLanguageId);
 
     if (params.wordStudyType != null) {
       whereString += "${DBTableWords.columnStudyType} = ? AND ";
@@ -192,10 +186,8 @@ class WordService {
     String whereString = "";
     List<dynamic> whereArgs = [];
 
-    if (params.whereWordLanguageId != null) {
-      whereString += "${DBTableWords.columnLanguageId} = ? AND ";
-      whereArgs.add(params.whereWordLanguageId);
-    }
+    whereString += "${DBTableWords.columnLanguageId} = ? AND ";
+    whereArgs.add(params.whereWordLanguageId);
 
     if (params.whereWordId != null) {
       whereString += "${DBTableWords.columnId} = ? AND ";

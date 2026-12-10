@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PageProviderModel extends ChangeNotifier {
   bool _isLoading = true;
@@ -19,7 +19,7 @@ class PageProviderModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  dynamic _leadingArgs = null;
+  dynamic _leadingArgs;
 
   dynamic get leadingArgs => _leadingArgs;
 

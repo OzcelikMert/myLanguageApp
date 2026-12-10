@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/constants/theme.const.dart';
 
 import 'button.dart';
@@ -11,12 +11,11 @@ class ComponentForm extends StatelessWidget {
   final List<Widget> children;
 
   const ComponentForm(
-      {Key? key,
+      {super.key,
       required this.formKey,
       required this.onSubmit,
       this.submitButtonText,
-      required this.children, this.submitButtonIcon})
-      : super(key: key);
+      required this.children, this.submitButtonIcon});
 
   void _onPressed() {
     if (formKey.currentState!.validate()) {

@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:mylanguageapp/lib/provider.lib.dart';
 import 'package:mylanguageapp/models/dependencies/tts/voice.model.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -63,15 +63,13 @@ class VoicesLib {
       final tts = await flutterTts;
       List<VoicesLibGetVoicesResultModel> voices = [];
       List<dynamic> availableVoices = await tts.getVoices;
-      if (availableVoices != null) {
-        for (var voice in availableVoices) {
-          String displayName = voice["name"];
-          if (voice["locale"] != null) {
-            displayName += " (${voice["locale"]})";
-          }
-          voices.add(VoicesLibGetVoicesResultModel.fromJson(
-              {...voice, TTSVoiceKeys.keyDisplayName: displayName}));
+      for (var voice in availableVoices) {
+        String displayName = voice["name"];
+        if (voice["locale"] != null) {
+          displayName += " (${voice["locale"]})";
         }
+        voices.add(VoicesLibGetVoicesResultModel.fromJson(
+            {...voice, TTSVoiceKeys.keyDisplayName: displayName}));
       }
       return MyLibArray.sort(
           array: voices,

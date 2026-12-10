@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/constants/theme.const.dart';
 
 class ComponentProgress extends StatelessWidget {
@@ -8,7 +8,7 @@ class ComponentProgress extends StatelessWidget {
   final Color? color;
   final double? fontSize;
 
-  const ComponentProgress({Key? key, required this.maxValue, required this.currentValue, this.text, this.color, this.fontSize}) : super(key: key);
+  const ComponentProgress({super.key, required this.maxValue, required this.currentValue, this.text, this.color, this.fontSize});
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +41,7 @@ class ComponentProgress extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: ThemeConst.paddings.xsm)),
         LinearProgressIndicator(
           value: progressValue,
-          backgroundColor: ThemeConst.colors.dark.withOpacity(0.3),
+          backgroundColor: ThemeConst.colors.dark.withValues(alpha: 0.3),
           valueColor: AlwaysStoppedAnimation<Color>(color ?? ThemeConst.colors.primary),
         ),
       ],

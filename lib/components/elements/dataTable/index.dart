@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/components/elements/search.dart';
 import 'package:mylanguageapp/models/components/elements/dataTable/dataCell.model.dart';
 import 'package:mylanguageapp/models/components/elements/dataTable/dataColumn.model.dart';
@@ -14,7 +14,7 @@ class ComponentDataTable<T> extends StatefulWidget {
   final Color? selectedColor;
 
   const ComponentDataTable(
-      {Key? key,
+      {super.key,
       this.title,
       required this.data,
       required this.columns,
@@ -22,15 +22,14 @@ class ComponentDataTable<T> extends StatefulWidget {
       this.isSearchable,
       this.searchableKeys,
       this.isTypeClass = true,
-      this.selectedColor})
-      : super(key: key);
+      this.selectedColor});
 
   @override
   State<StatefulWidget> createState() => _ComponentDataTableState<T>();
 }
 
 class _ComponentDataTableState<T> extends State<ComponentDataTable<T>> {
-  late int _stateRowsPerPage = 15;
+  late final int _stateRowsPerPage = 15;
   late int _stateSortColumnIndex = 0;
   late bool _stateSortAscending = true;
   late List<T> _stateFilteredRows = [];
@@ -140,7 +139,7 @@ class _ComponentDataTableState<T> extends State<ComponentDataTable<T>> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: double.infinity,
       child: Column(
         children: [
@@ -202,10 +201,10 @@ class _DataSource<T> extends DataTableSource {
   }
 
   @override
-  DataRow getRow(int index) {
+  DataRow? getRow(int index) {
     assert(index >= 0);
     if (index >= data.length) {
-      return null!;
+      return null;
     }
     final row = data[index];
     bool isSelected = (selectedIndex != null) ? selectedIndex == index : false;
@@ -214,8 +213,8 @@ class _DataSource<T> extends DataTableSource {
         onLongPress: () => onLongPress!(index),
         cells: _getCells(row),
         selected: isSelected,
-        color: MaterialStateColor.resolveWith((states) {
-          if (states.contains(MaterialState.selected) &&
+        color: WidgetStateColor.resolveWith((states) {
+          if (states.contains(WidgetState.selected) &&
               selectedColor != null) {
             return selectedColor!;
           }

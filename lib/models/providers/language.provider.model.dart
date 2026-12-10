@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/models/services/language.model.dart';
 
 class LanguageProviderModel extends ChangeNotifier {
-  LanguageGetResultModel? _selectedLanguage = null;
+  LanguageGetResultModel? _selectedLanguage;
 
   LanguageGetResultModel get selectedLanguage => _selectedLanguage!;
 

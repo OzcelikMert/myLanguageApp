@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class KeyboardListenerEvent extends WidgetsBindingObserver {
   final BuildContext context;
   final Function(double height)? onDisplayToggle;
 
-  KeyboardListenerEvent(this.context, {this.onDisplayToggle = null});
+  KeyboardListenerEvent(this.context, {this.onDisplayToggle});
 
   @override
   void didChangeMetrics() {

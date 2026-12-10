@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ComponentIconButton extends StatelessWidget {
   final IconData icon;
@@ -6,7 +6,7 @@ class ComponentIconButton extends StatelessWidget {
   final Color? color;
   final ButtonStyle? style;
 
-  const ComponentIconButton({Key? key, required this.onPressed, required this.icon, this.style, this.color}) : super(key: key);
+  const ComponentIconButton({super.key, required this.onPressed, required this.icon, this.style, this.color});
 
   @override
   Widget build(BuildContext context) {

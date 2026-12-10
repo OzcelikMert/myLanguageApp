@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:mylanguageapp/config/db/conn.dart';
 import 'package:mylanguageapp/config/db/tables/languages.dart';
 import 'package:mylanguageapp/lib/provider.lib.dart';
@@ -66,10 +66,8 @@ class LanguageService {
     String whereString = "";
     List<dynamic> whereArgs = [];
 
-    if (params.whereLanguageId != null) {
-      whereString += "${DBTableLanguages.columnId} = ? AND ";
-      whereArgs.add(params.whereLanguageId);
-    }
+    whereString += "${DBTableLanguages.columnId} = ? AND ";
+    whereArgs.add(params.whereLanguageId);
 
     if (params.languageName != null) {
       setMap[DBTableLanguages.columnName] = params.languageName;
@@ -144,9 +142,7 @@ class LanguageService {
       final languageProviderModel =
           ProviderLib.get<LanguageProviderModel>(context);
 
-      if (languageProviderModel.selectedLanguage != null) {
-        languageProviderModel.setSelectedLanguage(LanguageGetResultModel.fromJson({...languageProviderModel.selectedLanguage.toJson(), ...setMap}));
-      }
+      languageProviderModel.setSelectedLanguage(LanguageGetResultModel.fromJson({...languageProviderModel.selectedLanguage.toJson(), ...setMap}));
     }
 
     return update;

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/constants/theme.const.dart';
 
 enum ComponentButtonSize { sm, md, lg }
@@ -13,7 +13,7 @@ class ComponentButton extends StatelessWidget {
   final ComponentButtonSize? buttonSize;
 
   const ComponentButton({
-    Key? key,
+    super.key,
     required this.text,
     required this.onPressed,
     this.icon,
@@ -21,7 +21,7 @@ class ComponentButton extends StatelessWidget {
     this.style,
     this.reverseIconAlign,
     this.buttonSize,
-  }) : super(key: key);
+  });
 
   double _getIconTextPadding() {
     double value = ThemeConst.paddings.md;
@@ -63,6 +63,16 @@ class ComponentButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        padding: EdgeInsets.symmetric(
+          vertical: _getStyleVerticalPadding(),
+          horizontal: ThemeConst.paddings.md,
+        ),
+        minimumSize: Size(double.infinity, 0),
+        backgroundColor:
+            bgColor ?? ThemeConst.colors.primary, // change button color here
+        foregroundColor: ThemeConst.colors.light, // change text color here
+      ).merge(style),
       child: icon != null
           ? Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -77,16 +87,6 @@ class ComponentButton extends StatelessWidget {
               ],
             )
           : Text(text),
-      style: ElevatedButton.styleFrom(
-        padding: EdgeInsets.symmetric(
-          vertical: _getStyleVerticalPadding(),
-          horizontal: ThemeConst.paddings.md,
-        ),
-        minimumSize: Size(double.infinity, 0),
-        backgroundColor:
-            bgColor ?? ThemeConst.colors.primary, // change button color here
-        foregroundColor: ThemeConst.colors.light, // change text color here
-      ).merge(style),
     );
   }
 }

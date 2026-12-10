@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vector_math/vector_math_64.dart' as math;
 
 class ConfirmView extends StatefulWidget {
-  const ConfirmView({Key? key}) : super(key: key);
+  const ConfirmView({super.key});
 
   @override
   State<StatefulWidget> createState() => ConfirmViewState();
@@ -48,7 +48,7 @@ class ConfirmViewState extends State<ConfirmView>
 
   @override
   void dispose() {
-    animationController?.dispose();
+    animationController.dispose();
     super.dispose();
   }
 
@@ -65,11 +65,11 @@ class ConfirmViewState extends State<ConfirmView>
 }
 
 class _CustomPainter extends CustomPainter {
-  Paint _paint = Paint();
+  final Paint _paint = Paint();
 
   Color color;
 
-  double _r = 32.0;
+  final double _r = 32.0;
   double factor = 0.96;
 
   _CustomPainter({required this.color}) {

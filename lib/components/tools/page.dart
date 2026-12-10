@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/components/tools/preLoader.dart';
 import 'package:mylanguageapp/components/tools/sidebar.dart';
 import 'package:mylanguageapp/constants/page.const.dart';
@@ -10,7 +10,7 @@ import 'package:provider/provider.dart';
 class ComponentPage extends StatefulWidget {
   final Widget child;
 
-  const ComponentPage({Key? key, required this.child}) : super(key: key);
+  const ComponentPage({super.key, required this.child});
 
   @override
   State<StatefulWidget> createState() => _ComponentPageState();
@@ -18,7 +18,7 @@ class ComponentPage extends StatefulWidget {
 
 class _ComponentPageState extends State<ComponentPage> {
   PreferredSizeWidget? _componentAppBar() {
-    Widget _componentBackButton() {
+    Widget componentBackButton() {
       return BackButton(
         onPressed: () {
           final pageProviderModel = ProviderLib.get<PageProviderModel>(context);
@@ -47,7 +47,7 @@ class _ComponentPageState extends State<ComponentPage> {
               },
             ),
             leading: Navigator.canPop(context) && showBackButton
-                ? _componentBackButton()
+                ? componentBackButton()
                 : null,
           );
   }

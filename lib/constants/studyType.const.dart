@@ -3,7 +3,7 @@ class StudyTypeConst {
   static const weekly = 2;
   static const monthly = 3;
 
-  static getTypeName(int type) {
+  static String getTypeName(int type) {
     String name = "";
     switch(type) {
       case StudyTypeConst.daily: name = "Daily"; break;
