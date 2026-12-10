@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/components/elements/autoCompleteTextField.dart';
 import 'package:mylanguageapp/components/elements/form.dart';
 import 'package:mylanguageapp/components/elements/radio.dart';
@@ -17,14 +17,18 @@ import 'package:mylanguageapp/services/word.service.dart';
 
 class PageWordAdd extends StatefulWidget {
   final BuildContext context;
-  late int wordId = 0;
+  final int wordId;
 
-  PageWordAdd({Key? key, required this.context}) : super(key: key) {
-    var args =
-        ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>?;
-    if (args != null && args[DBTableWords.columnId] != null) {
-      wordId = int.tryParse(args[DBTableWords.columnId].toString()) ?? 0;
+  PageWordAdd({super.key, required this.context})
+      : wordId = _routeInt(context, DBTableWords.columnId);
+
+  static int _routeInt(BuildContext context, String key) {
+    final arguments = ModalRoute.of(context)?.settings.arguments;
+    if (arguments is! Map) {
+      return 0;
     }
+
+    return int.tryParse(arguments[key]?.toString() ?? '') ?? 0;
   }
 
   @override
@@ -32,7 +36,7 @@ class PageWordAdd extends StatefulWidget {
 }
 
 class _PageWordAddState extends State<PageWordAdd> {
-  late WordGetResultModel? _stateWord = null;
+  WordGetResultModel? _stateWord;
   late int _stateSelectedStudyType = StudyTypeConst.daily;
   late int _stateSelectedWordType = WordTypeConst.word;
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
@@ -48,7 +52,7 @@ class _PageWordAddState extends State<PageWordAdd> {
     });
   }
 
-  _pageInit() async {
+  Future<void> _pageInit() async {
     final pageProviderModel = ProviderLib.get<PageProviderModel>(context);
     pageProviderModel
         .setTitle(widget.wordId > 0 ? "Update Word" : "Add New Word");
@@ -147,6 +151,7 @@ class _PageWordAddState extends State<PageWordAdd> {
                 }
                 return false;
               }
+              return null;
             }));
   }
 

@@ -4,7 +4,7 @@ import 'dart:convert';
 enum SortType { asc, desc }
 
 class MyLibArray {
-  static _convertQueryData(dynamic data) {
+  static String _convertQueryData(dynamic data) {
     return jsonEncode({"d": data is int ? data.toString() : data});
   }
 
@@ -23,7 +23,7 @@ class MyLibArray {
           _data = data;
         }
 
-        if (key.length > 0) {
+        if (key.isNotEmpty) {
           for (var subKey in key.split(".")) {
             try {
               if (_data[subKey] != null) {
@@ -63,7 +63,7 @@ class MyLibArray {
           _data = data;
         }
 
-        if (key.length > 0) {
+        if (key.isNotEmpty) {
           for (var subKey in key.split(".")) {
             try {
               if (_data[subKey] != null) {

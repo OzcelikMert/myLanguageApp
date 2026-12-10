@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/components/elements/form.dart';
 import 'package:mylanguageapp/components/elements/radio.dart';
 import 'package:mylanguageapp/constants/displayedLanguage.const.dart';
@@ -14,7 +14,7 @@ import 'package:mylanguageapp/services/language.service.dart';
 class PageStudySettings extends StatefulWidget {
   final BuildContext context;
 
-  PageStudySettings({Key? key, required this.context}) : super(key: key) {}
+  PageStudySettings({super.key, required this.context});
 
   @override
   State<StatefulWidget> createState() => _PageStudySettingsState();
@@ -34,7 +34,7 @@ class _PageStudySettingsState extends State<PageStudySettings> {
     });
   }
 
-  _pageInit() async {
+  Future<void> _pageInit() async {
     final pageProviderModel =
    ProviderLib.get<PageProviderModel>(context);
     pageProviderModel.setTitle("Study Settings");
@@ -93,6 +93,7 @@ class _PageStudySettingsState extends State<PageStudySettings> {
                 }
                 return false;
               }
+              return null;
             }));
   }
 

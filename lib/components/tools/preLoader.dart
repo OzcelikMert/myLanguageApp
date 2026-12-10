@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/constants/theme.const.dart';
 import 'package:mylanguageapp/lib/provider.lib.dart';
 import 'package:mylanguageapp/models/providers/page.provider.model.dart';
 
 class ComponentPreLoader extends StatefulWidget {
-  const ComponentPreLoader({Key? key})
-      : super(key: key);
+  const ComponentPreLoader({super.key});
 
   @override
   State<StatefulWidget> createState() => _ComponentPreLoaderState();

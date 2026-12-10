@@ -24,6 +24,10 @@ dependencies:
   flutter_launcher_icons: ^0.14.4
   advanced_searchable_dropdown: ^2.1.0
 
+  path: ^1.9.1
+  material_ui: ^1.13.0
+  vector_math: ^2.4.4
+  cupertino_ui: ^1.1.8
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -40,4 +44,3 @@ flutter:
     - assets/
     - assets/images/
     - assets/audios/
-    - assets/json/

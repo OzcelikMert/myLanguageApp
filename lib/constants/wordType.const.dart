@@ -2,7 +2,7 @@ class WordTypeConst {
   static const word = 1;
   static const sentence = 2;
 
-  static getTypeName(int type) {
+  static String getTypeName(int type) {
     String name = "";
     switch(type) {
       case WordTypeConst.word: name = "Word"; break;

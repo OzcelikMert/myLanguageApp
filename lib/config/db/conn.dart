@@ -18,7 +18,7 @@ class DBConn {
     return _database!;
   }
 
-  _initDatabase() async {
+  Future<Database> _initDatabase() async {
     var path = join((await FileLib.applicationDocumentDirectory).path, _databaseName);
     return await openDatabase(path,
         version: _databaseVersion, onCreate: _onCreate, onUpgrade: _onUpgrade);

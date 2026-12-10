@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:mylanguageapp/components/elements/dataTable/index.dart';
 import 'package:mylanguageapp/components/elements/iconButton.dart';
@@ -24,18 +24,21 @@ import 'package:permission_handler/permission_handler.dart';
 import '../components/elements/button.dart';
 
 class PageWordList extends StatefulWidget {
-  late int studyType = 0;
-  late int wordType = 0;
+  final int studyType;
+  final int wordType;
   final BuildContext context;
 
-  PageWordList({Key? key, required this.context}) : super(key: key) {
-    var args =
-        ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>?;
-    if (args != null && args[DBTableWords.columnStudyType] != null) {
-      studyType =
-          int.tryParse(args[DBTableWords.columnStudyType].toString()) ?? 0;
-      wordType = int.tryParse(args[DBTableWords.columnType].toString()) ?? 0;
+  PageWordList({super.key, required this.context})
+      : studyType = _routeInt(context, DBTableWords.columnStudyType),
+        wordType = _routeInt(context, DBTableWords.columnType);
+
+  static int _routeInt(BuildContext context, String key) {
+    final arguments = ModalRoute.of(context)?.settings.arguments;
+    if (arguments is! Map) {
+      return 0;
     }
+
+    return int.tryParse(arguments[key]?.toString() ?? '') ?? 0;
   }
 
   @override
@@ -55,7 +58,7 @@ class _PageWordListState extends State<PageWordList> {
     });
   }
 
-  _pageInit() async {
+  Future<void> _pageInit() async {
     final pageProviderModel = ProviderLib.get<PageProviderModel>(context);
     setState(() {
       _stateIsThereStudyType = widget.studyType > 0;
@@ -112,7 +115,8 @@ class _PageWordListState extends State<PageWordList> {
   }
 
   void onClickEdit(WordGetResultModel row) async {
-    WordGetResultModel? updateData = await RouteLib.change(
+    WordGetResultModel? updateData =
+        await RouteLib.change<WordGetResultModel>(
         context: context,
         target: PageConst.routeNames.wordEdit,
         arguments: {DBTableWords.columnId: row.wordId},
@@ -176,6 +180,7 @@ class _PageWordListState extends State<PageWordList> {
                 }
                 return false;
               }
+              return null;
             }));
   }
 

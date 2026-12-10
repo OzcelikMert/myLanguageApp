@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/components/tools/page.dart';
 import 'package:mylanguageapp/constants/page.const.dart';
 import 'package:mylanguageapp/lib/provider.lib.dart';
@@ -36,7 +36,7 @@ void main() {
 }
 
 class MyApp extends StatefulWidget {
-  MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   State<StatefulWidget> createState() => _MyAppState();
@@ -51,7 +51,7 @@ class _MyAppState extends State<MyApp> {
     });
   }
 
-  _pageInit() async {
+  Future<void> _pageInit() async {
     try {
       final ttsProviderModel = ProviderLib.get<TTSProviderModel>(context);
       if (ttsProviderModel.voices.isEmpty) {

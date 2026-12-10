@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ComponentRadio<T> extends StatelessWidget {
   final String title;
@@ -6,7 +6,7 @@ class ComponentRadio<T> extends StatelessWidget {
   final T value;
   final T groupValue;
 
-  const ComponentRadio({Key? key, required this.title, required this.onChanged, required this.value, required this.groupValue}) : super(key: key);
+  const ComponentRadio({super.key, required this.title, required this.onChanged, required this.value, required this.groupValue});
 
   @override
   Widget build(BuildContext context) {

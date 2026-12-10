@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:advanced_searchable_dropdown/advanced_searchable_dropdown.dart';
+import 'package:flutter/material.dart' as flutter;
 
 class ComponentDropdown<T> extends StatelessWidget {
   final List<T> items;
@@ -9,13 +10,13 @@ class ComponentDropdown<T> extends StatelessWidget {
   final T? selectedItem;
 
   const ComponentDropdown({
-    Key? key,
+    super.key,
     required this.items,
     this.onChanged,
     this.itemAsString,
     this.hintText,
     this.selectedItem,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -32,9 +33,9 @@ class ComponentDropdown<T> extends StatelessWidget {
       menuList: dropdownItems,
       value: selectedItem,
       hintText: hintText ?? "Select option",
-      decoration: InputDecoration(
+      decoration: flutter.InputDecoration(
         labelText: hintText,
-        border: const OutlineInputBorder(),
+        border: const flutter.OutlineInputBorder(),
       ),
       onSelected: (SearchableDropDownItem? selectedDropDownItem) {
         if (onChanged != null) {

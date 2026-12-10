@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/components/elements/button.dart';
 import 'package:mylanguageapp/components/pages/studyPlan/studyTypeButton.dart';
 import 'package:mylanguageapp/config/db/tables/words.dart';
@@ -20,14 +20,18 @@ import 'package:mylanguageapp/services/word.service.dart';
 
 class PageStudyPlan extends StatefulWidget {
   final BuildContext context;
-  late int wordType = WordTypeConst.word;
+  final int wordType;
 
-  PageStudyPlan({Key? key, required this.context}) : super(key: key) {
-    var args =
-        ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>?;
-    if (args != null && args[DBTableWords.columnType] != null) {
-      wordType = int.tryParse(args[DBTableWords.columnType].toString()) ?? 0;
+  PageStudyPlan({super.key, required this.context})
+      : wordType = _routeInt(context, DBTableWords.columnType);
+
+  static int _routeInt(BuildContext context, String key) {
+    final arguments = ModalRoute.of(context)?.settings.arguments;
+    if (arguments is! Map) {
+      return WordTypeConst.word;
     }
+
+    return int.tryParse(arguments[key]?.toString() ?? '') ?? WordTypeConst.word;
   }
 
   @override
@@ -47,7 +51,7 @@ class _PageStudyPlanState extends State<PageStudyPlan> {
     });
   }
 
-  _pageInit() async {
+  Future<void> _pageInit() async {
     final pageProviderModel = ProviderLib.get<PageProviderModel>(context);
 
     setState(() {
@@ -205,6 +209,7 @@ class _PageStudyPlanState extends State<PageStudyPlan> {
                   }
                   return false;
                 }
+                return null;
               }));
     }
   }
@@ -260,6 +265,7 @@ class _PageStudyPlanState extends State<PageStudyPlan> {
                 }
                 return false;
               }
+              return null;
             }));
   }
 

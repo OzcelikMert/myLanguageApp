@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:mylanguageapp/config/db/tables/words.dart';
 import 'package:mylanguageapp/constants/page.const.dart';
@@ -21,7 +21,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
 class ComponentSideBar extends StatefulWidget {
-  const ComponentSideBar({Key? key}) : super(key: key);
+  const ComponentSideBar({super.key});
 
   @override
   State<StatefulWidget> createState() => _ComponentSideBarState();
@@ -62,6 +62,7 @@ class _ComponentSideBarState extends State<ComponentSideBar> {
                 if (isConfirm) {
                   openAppSettings();
                 }
+                return null;
               },
             ));
       }
@@ -130,6 +131,7 @@ class _ComponentSideBarState extends State<ComponentSideBar> {
                   }
                   return false;
                 }
+                return null;
               }));
     }
   }
@@ -137,8 +139,7 @@ class _ComponentSideBarState extends State<ComponentSideBar> {
   void onClickImport() async {
     var importedDataList = await FileLib.importJsonFile();
     if (importedDataList != null &&
-        importedDataList is List &&
-        importedDataList.length > 0) {
+        importedDataList.isNotEmpty) {
       final languageProviderModel =
          ProviderLib.get<LanguageProviderModel>(context);
 
@@ -188,15 +189,15 @@ class _ComponentSideBarState extends State<ComponentSideBar> {
         padding: EdgeInsets.zero,
         children: <Widget>[
           DrawerHeader(
+            decoration: BoxDecoration(
+              color: ThemeConst.colors.primary,
+            ),
             child: Center(child: Consumer<LanguageProviderModel>(
               builder: (context, model, child) {
                 return Text(
                     model.selectedLanguage.languageName);
               },
             )),
-            decoration: BoxDecoration(
-              color: ThemeConst.colors.primary,
-            ),
           ),
           Container(
             color: getActiveBG(routeName, PageConst.routeNames.studyPlan),
@@ -228,19 +229,15 @@ class _ComponentSideBarState extends State<ComponentSideBar> {
               },
             ),
           ),
-          Container(
-            child: ListTile(
-              leading: const Icon(Icons.download),
-              title: const Text('Export Words'),
-              onTap: () => onClickExport(),
-            ),
+          ListTile(
+            leading: const Icon(Icons.download),
+            title: const Text('Export Words'),
+            onTap: () => onClickExport(),
           ),
-          Container(
-            child: ListTile(
-              leading: const Icon(Icons.upload),
-              title: const Text('Import Words'),
-              onTap: () => onClickImport(),
-            ),
+          ListTile(
+            leading: const Icon(Icons.upload),
+            title: const Text('Import Words'),
+            onTap: () => onClickImport(),
           ),
           Container(
             color: getActiveBG(routeName, PageConst.routeNames.settings),

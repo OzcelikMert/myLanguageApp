@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ComponentSearchTextField extends StatefulWidget {
   final Function(String) onTextChanged;
   final String? hintText;
 
-  ComponentSearchTextField({required this.onTextChanged, this.hintText});
+  const ComponentSearchTextField({super.key, required this.onTextChanged, this.hintText});
 
   @override
   State<StatefulWidget> createState() => _ComponentSearchTextFieldState();

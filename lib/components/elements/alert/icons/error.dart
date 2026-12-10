@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/constants/theme.const.dart';
 import 'package:vector_math/vector_math_64.dart' as math;
 import 'package:flutter_sequence_animation/flutter_sequence_animation.dart';
 
 class ErrorView extends StatefulWidget {
-  const ErrorView({Key? key}) : super(key: key);
+  const ErrorView({super.key});
 
   @override
   State<StatefulWidget> createState() => ErrorViewState();
@@ -57,7 +57,7 @@ class ErrorViewState extends State<ErrorView>
 
   @override
   void dispose() {
-    animationController?.dispose();
+    animationController.dispose();
     super.dispose();
   }
 
@@ -82,11 +82,11 @@ class ErrorViewState extends State<ErrorView>
 }
 
 class _CustomPainter extends CustomPainter {
-  Paint _paint = Paint();
+  final Paint _paint = Paint();
 
   Color color;
 
-  double _r = 32.0;
+  final double _r = 32.0;
   final double fade;
   final double factor;
 
@@ -110,7 +110,7 @@ class _CustomPainter extends CustomPainter {
     path = Path();
 
     _paint.color =
-        Color(color.value & 0x00FFFFFF + ((0xff * fade).toInt() << 24));
+        Color(color.toARGB32() & 0x00FFFFFF + ((0xff * fade).toInt() << 24));
 
     path.moveTo(_r - factor, _r - factor);
     path.lineTo(_r + factor, _r + factor);

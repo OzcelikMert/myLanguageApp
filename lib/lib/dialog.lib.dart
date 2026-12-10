@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/components/elements/alert/index.dart';
 import 'package:mylanguageapp/constants/theme.const.dart';
 import 'package:mylanguageapp/models/components/elements/dialog/options.model.dart';
 
 abstract class DialogLib {
-  static ComponentDialogState? dialogState = null;
+  static ComponentDialogState? dialogState;
 
   static void hide(BuildContext context) {
     Navigator.pop(context);

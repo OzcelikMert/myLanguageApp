@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mylanguageapp/components/elements/alert/icons/error.dart';
 import 'package:mylanguageapp/components/elements/alert/icons/confirm.dart';
 import 'package:mylanguageapp/components/elements/alert/icons/success.dart';
@@ -10,10 +10,11 @@ class ComponentDialog extends StatefulWidget {
   final ComponentDialogOptions options;
   final Function? onBuild;
 
-  ComponentDialog({
+  const ComponentDialog({
+    super.key,
     required this.options,
-    this.onBuild
-  }) : assert(options != null);
+    this.onBuild,
+  });
 
   @override
   State<StatefulWidget> createState() => ComponentDialogState();
@@ -45,7 +46,7 @@ class ComponentDialogState extends State<ComponentDialog>
 
   @override
   void dispose() {
-    controller?.dispose();
+    controller.dispose();
     DialogLib.dialogState = null;
     super.dispose();
   }

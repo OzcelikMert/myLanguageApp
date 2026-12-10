@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:mylanguageapp/components/elements/button.dart';
 import 'package:mylanguageapp/components/elements/iconButton.dart';
@@ -17,8 +17,8 @@ class ComponentStudyTypeButton extends StatelessWidget {
   final Function onRestartPressed;
   final Function onRestartTodayPressed;
 
-  ComponentStudyTypeButton(
-      {required this.title,
+  const ComponentStudyTypeButton(
+      {super.key, required this.title,
       required this.totalWords,
       required this.onStartPressed,
       required this.studiedWords,
@@ -41,7 +41,7 @@ class ComponentStudyTypeButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         boxShadow: [
           BoxShadow(
-            color: ThemeConst.colors.dark.withOpacity(0.5),
+            color: ThemeConst.colors.dark.withValues(alpha: 0.5),
             spreadRadius: 2,
             blurRadius: 5,
             offset: Offset(5, 5),
